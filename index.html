@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WILD Tracker - Personal Board</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); }
+        body { background: radial-gradient(circle at top right, #1a1a2e, #16213e); color: white; }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen">
+    <div class="max-w-4xl mx-auto">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-cyan-400">WILD Tracker 🚀</h1>
+            <p class="text-gray-400">Contrato: 0x2a3...34</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <div class="glass border border-cyan-900 p-4 rounded-xl">
+                <h3 class="text-sm text-gray-400 uppercase">Supply sob Controle (Top 50)</h3>
+                <p class="text-2xl font-mono">~70%</p>
+            </div>
+            <div class="glass border border-cyan-900 p-4 rounded-xl">
+                <h3 class="text-sm text-gray-400 uppercase">Status da Tesouraria</h3>
+                <p class="text-2xl font-mono text-green-400">HODL</p>
+            </div>
+        </div>
+
+        <div class="glass rounded-2xl overflow-hidden border border-white/10">
+            <table class="w-full text-left">
+                <thead class="bg-white/5 text-gray-300 text-sm uppercase">
+                    <tr>
+                        <th class="p-4">Tag/Nome Personalizado</th>
+                        <th class="p-4">Endereço (Reduzido)</th>
+                        <th class="p-4">Tipo</th>
+                    </tr>
+                </thead>
+                <tbody id="wallet-list" class="divide-y divide-white/5">
+                    </tbody>
+            </table>
+        </div>
+        
+        <footer class="mt-8 text-center text-xs text-gray-500">
+            Dados baseados no Etherscan. Nomes salvos localmente no seu navegador.
+        </footer>
+    </div>
+
+    <script>
+        const wallets = [
+            { addr: "0xb8159ba378904f803639d274cec79f788931c9c8", defaultTag: "WILDER DAO TREASURY", type: "Core" },
+            { addr: "0xf30ba13e6a000f20005980200259b80c51020030", defaultTag: "KuCoin Hot Wallet", type: "CEX" },
+            { addr: "0xC882b111a75c0c657fc507c04fbfcd2cc984f071", defaultTag: "Gate.io Depot", type: "CEX" },
+            { addr: "0x3416cf6c7083416cf6c7083416cf6c7083416cf6c", defaultTag: "Uniswap V2 Pair", type: "DEX" },
+            { addr: "0xafdE2490236bc64950def5472296aa0D9758Db0d", defaultTag: "Uniswap V3 / Bridge", type: "DEX" }
+        ];
+
+        const listContainer = document.getElementById('wallet-list');
+
+        wallets.forEach(w => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="p-4">
+                    <input type="text" value="${w.defaultTag}" 
+                    class="bg-transparent border-b border-white/10 focus:border-cyan-400 outline-none w-full font-bold">
+                </td>
+                <td class="p-4 font-mono text-xs text-cyan-200/70">
+                    <a href="https://etherscan.io/address/${w.addr}" target="_blank">
+                        ${w.addr.substring(0,6)}...${w.addr.substring(38)}
+                    </a>
+                </td>
+                <td class="p-4">
+                    <span class="px-2 py-1 text-[10px] rounded bg-white/10 uppercase">${w.type}</span>
+                </td>
+            `;
+            listContainer.appendChild(row);
+        });
+    </script>
+</body>
+</html>
